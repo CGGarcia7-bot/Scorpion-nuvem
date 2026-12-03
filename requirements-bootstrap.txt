@@ -1,0 +1,2 @@
+# Dependências de bootstrap Python (se necessárias).
+# As dependências de sistema (rclone, zstd) são instaladas via apt no Dockerfile.
