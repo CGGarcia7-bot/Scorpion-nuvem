@@ -12,7 +12,7 @@ if ! rclone copy "r2:$R2_BUCKET/codigo/atual.tar.zst" /app/ --progress; then
   mv /app/anterior.tar.zst /app/atual.tar.zst
 fi
 tar --zstd -xf /app/atual.tar.zst -C /app/Scorpion
-rclone copy "r2:$R2_BUCKET/dados/" /app/.config/scorpion/ --progress || true
+rclone copy "r2:$R2_BUCKET/dados/" /app/.config/scorpion/ --exclude "pc/**" --progress || true
 rclone copy "r2:$R2_BUCKET/dados/memoria/" /app/Scorpion/memoria/ --progress || true
 pip install --no-cache-dir -r /app/Scorpion/requirements-nuvem.txt
 cd /app/Scorpion
